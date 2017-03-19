@@ -1,5 +1,3 @@
-# JavaScript events
-
 This widget has following events:
  - `afterInit`: triggered after initialization
  - `afterAddRow`: triggered after new row insertion
