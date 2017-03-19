@@ -1,5 +1,3 @@
-# Tips and tricks
-
  - [How to customize buttons](#how-to-customize-buttons)
  - [Work with empty list](#work-with-empty-list)
  - [Guess column title](#guess-column-title)
