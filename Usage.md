@@ -1,4 +1,4 @@
-> You can find source code of examples [here](./examples/)
+> You can find source code of examples [here](https://github.com/unclead/yii2-multiple-input/tree/master/examples)
 
 - [One column](#one-column)
 - [Multiple columns](#multiple-columns)
