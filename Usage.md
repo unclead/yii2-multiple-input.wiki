@@ -84,9 +84,7 @@ For validation emails you can use the following code
 
 ## Multiple columns
 
-#Multiple columns example
-
-![Multiple columns example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/single-column.gif)
+![Multiple columns example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/multiple-column.gif)
 
 For example you want to have an interface for manage user schedule. For simplicity we will store the schedule in json string.
 
