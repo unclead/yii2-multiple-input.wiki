@@ -8,32 +8,201 @@
 
 ![Single column example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/single-column.gif)
 
-For example you want to have an ability of entering several emails of user on profile page.
-In this case you can use yii2-multiple-input widget like in the following code
+For example your application contains the model `User` that has the related model `UserEmail` 
+You can add virtual attribute `emails` for collect emails from form and then you can save them to database. 
+
+In this case you can use `yii2-multiple-input` widget for supporting multiple inputs how to describe below.
+
+First of all we have to declare virtual attribute in model
 
 ```php
-use unclead\multipleinput\MultipleInput;
-
-...
-
-<?php
-    echo $form->field($model, 'emails')->widget(MultipleInput::className(), [
-        'max'               => 6,
-        'allowEmptyList'    => false,
-        'enableGuessTitle'  => true,
-        'min'               => 2, // should be at least 2 rows
-        'addButtonPosition' => MultipleInput::POS_HEADER, // show add button in the header
-        'sortable'          => true, // optional. user can change order of rows
-    ])
-    ->label(false);
-?>
+class ExampleModel extends Model
+{
+    /**
+     * @var array virtual attribute for keeping emails
+     */
+    public $emails;
 ```
 
-You can find more detail about this use case [here](multiple_input_single.md)
+Then we have to use `MultipleInput` widget for rendering form field in the view file
+
+```php
+use yii\bootstrap\ActiveForm;
+use unclead\multipleinput\MultipleInput;
+use unclead\multipleinput\examples\models\ExampleModel;
+use yii\helpers\Html;
+
+/* @var $this \yii\base\View */
+/* @var $model ExampleModel */
+?>
+
+<?php $form = ActiveForm::begin([
+    'enableAjaxValidation'      => true,
+    'enableClientValidation'    => false,
+    'validateOnChange'          => false,
+    'validateOnSubmit'          => true,
+    'validateOnBlur'            => false,
+]);?>
+
+<?= $form->field($model, 'emails')->widget(MultipleInput::className(), [
+    'max' => 4,
+ ]);
+?>
+<?= Html::submitButton('Update', ['class' => 'btn btn-success']);?>
+<?php ActiveForm::end();?>
+```
+
+Options `max` means that user able to input only 4 emails
+
+For validation emails you can use the following code
+
+```php
+    /**
+     * Email validation.
+     *
+     * @param $attribute
+     */
+    public function validateEmails($attribute)
+    {
+        $items = $this->$attribute;
+
+        if (!is_array($items)) {
+            $items = [];
+        }
+
+        foreach ($items as $index => $item) {
+            $validator = new EmailValidator();
+            $error = null;
+            $validator->validate($item, $error);
+            if (!empty($error)) {
+                $key = $attribute . '[' . $index . ']';
+                $this->addError($key, $error);
+            }
+        }
+    }
+```
 
 ## Multiple columns
 
-![Multiple columns example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/multiple-column.gif)
+#Multiple columns example
+
+![Multiple columns example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/single-column.gif)
+
+For example you want to have an interface for manage user schedule. For simplicity we will store the schedule in json string.
+
+In this case you can use `yii2-multiple-input` widget for supporting multiple inputs how to describe below.
+
+Our test model can looks like as the following snippet
+
+```php
+class ExampleModel extends Model
+{
+    public $schedule;
+
+    public function init()
+    {
+        parent::init();
+
+        $this->schedule = [
+            [
+                'day'       => '27.02.2015',
+                'user_id'   => 1,
+                'priority'  => 1
+            ],
+            [
+                'day'       => '27.02.2015',
+                'user_id'   => 2,
+                'priority'  => 2
+            ],
+        ];
+    }
+```
+
+Then we have to use `MultipleInput` widget for rendering form field in the view file
+
+```php
+use yii\bootstrap\ActiveForm;
+use unclead\multipleinput\MultipleInput;
+use unclead\multipleinput\examples\models\ExampleModel;
+use yii\helpers\Html;
+
+/* @var $this \yii\base\View */
+/* @var $model ExampleModel */
+?>
+
+<?php $form = ActiveForm::begin([
+    'enableAjaxValidation'      => true,
+    'enableClientValidation'    => false,
+    'validateOnChange'          => false,
+    'validateOnSubmit'          => true,
+    'validateOnBlur'            => false,
+]);?>
+
+<?= $form->field($model, 'schedule')->widget(MultipleInput::className(), [
+    'max' => 4,
+    'columns' => [
+        [
+            'name'  => 'user_id',
+            'type'  => 'dropDownList',
+            'title' => 'User',
+            'defaultValue' => 1,
+            'items' => [
+                1 => 'User 1',
+                2 => 'User 2'
+            ]
+        ],
+        [
+            'name'  => 'day',
+            'type'  => \kartik\date\DatePicker::className(),
+            'title' => 'Day',
+            'value' => function($data) {
+                return $data['day'];
+            },
+            'items' => [
+                '0' => 'Saturday',
+                '1' => 'Monday'
+            ],
+            'options' => [
+                'pluginOptions' => [
+                    'format' => 'dd.mm.yyyy',
+                    'todayHighlight' => true
+                ]
+            ]
+        ],
+        [
+            'name'  => 'priority',
+            'title' => 'Priority',
+            'enableError' => true,
+            'options' => [
+                'class' => 'input-priority'
+            ]
+        ]
+    ]
+ ]);
+?>
+<?= Html::submitButton('Update', ['class' => 'btn btn-success']);?>
+<?php ActiveForm::end();?>
+```
+
+
+For validation the schedule you can use the following code
+
+```php
+
+    public function validateSchedule($attribute)
+    {
+        $requiredValidator = new RequiredValidator();
+
+        foreach($this->$attribute as $index => $row) {
+            $error = null;
+            $requiredValidator->validate($row['priority'], $error);
+            if (!empty($error)) {
+                $key = $attribute . '[' . $index . '][priority]';
+                $this->addError($key, $error);
+            }
+        }
+    }
+```
 
 For example you keep some data in json format in attribute of model. Imagine that it is an abstract user schedule with keys: user_id, day, priority
 
@@ -101,8 +270,6 @@ use unclead\multipleinput\MultipleInput;
  ]);
 ?>
 ```
-
-You can find more detail about this use case [here](multiple_input_multiple.md)
 
 ## Tabular input
 
