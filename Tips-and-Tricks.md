@@ -1,10 +1,10 @@
  - [How to customize buttons](#how-to-customize-buttons)
  - [Work with empty list](#work-with-empty-list)
  - [Guess column title](#guess-column-title)
- - [Ajax loading of a widget](#ajax-loading)
- - [Use of a widget's placeholder](#using-placeholder)
- - [Custom index of the row](#custom-index)
- - [Embedded MultipleInput widget](#embedded)
+ - [Ajax loading of a widget](#ajax-loading-of-a-widget)
+ - [Use of a widget's placeholder](#use-of-a-widgets-placeholder)
+ - [Custom index of the row](#custom-index-of-the-row)
+ - [Embedded MultipleInput widget](#embedded-multipleinput-widget)
  - [Client validation](#client-validation)
 
 ## How to customize buttons
@@ -60,7 +60,7 @@ In this case you can use `enableGuessTitle` option like in the example below:
 
 ```
 
-## Ajax loading of a widget <a id="ajax-loading"></a>
+## Ajax loading of a widget
 
 Assume you want to load a widget via ajax and then show it inside modal window. In this case you MUST:
 
@@ -69,7 +69,7 @@ Assume you want to load a widget via ajax and then show it inside modal window. 
 
 You can fina an example of usage in a discussion of [issue](https://github.com/unclead/yii2-multiple-input/issues/58)
 
-## Use of a widget's placeholder <a id="using-placeholder"></a>
+## Use of a widget's placeholder
 
 You can use a placeholder `{multiple_index}` in a widget configuration, e.g. for implementation of dependent drop down lists.
 
@@ -117,7 +117,7 @@ JS
 
 **Important** Ensure that you added ID of widget to a base placeholder `multiple_index`
 
-## Custom index of the row <a id="custom-index"></a>
+## Custom index of the row
 
 Assume that you want to set specific index for each row. In this case you can pass the `data` attribute as associative array
 as in the example below:
@@ -146,7 +146,7 @@ as in the example below:
 ```
 
 
-## Embedded MultipleInput widget <a id="embedded"></a>
+## Embedded MultipleInput widget
 
 You can use nested `MultipleInput` as in the example below:
 
