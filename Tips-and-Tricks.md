@@ -1,5 +1,5 @@
  - [How to customize buttons](#how-to-customize-buttons)
- - [Work with empty list](#work-with-empty-list)
+ - [Work with empty list](#work-with-an-empty-list)
  - [Guess column title](#guess-column-title)
  - [Ajax loading of a widget](#ajax-loading-of-a-widget)
  - [Use of a widget's placeholder](#use-of-a-widgets-placeholder)
