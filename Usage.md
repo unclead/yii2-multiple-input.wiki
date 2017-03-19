@@ -6,7 +6,7 @@
 
 ## One column
 
-![Single column example](./images/single-column.gif?raw=true)
+![Single column example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/single-column.gif)
 
 For example you want to have an ability of entering several emails of user on profile page.
 In this case you can use yii2-multiple-input widget like in the following code
@@ -33,7 +33,7 @@ You can find more detail about this use case [here](multiple_input_single.md)
 
 ## Multiple columns
 
-![Multiple columns example](./images/multiple-column.gif?raw=true)
+![Multiple columns example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/multiple-column.gif)
 
 For example you keep some data in json format in attribute of model. Imagine that it is an abstract user schedule with keys: user_id, day, priority
 
