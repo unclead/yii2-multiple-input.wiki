@@ -1,12 +1,12 @@
 Currently widget supports two type of renderers
 
 ### TableRenderer
-![Table renderer](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/table-renderer.jpg?raw=true)
+![Table renderer](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/resources/images/table-renderer.jpg?raw=true)
 
 This renderer is enabled by default.
 
 ### ListRenderer
-![List renderer](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/list-renderer.jpg?raw=true)
+![List renderer](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/resources/images/list-renderer.jpg?raw=true)
 
 To enable this renderer you have to use an option `rendererClass`
 ```php
