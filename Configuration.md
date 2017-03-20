@@ -14,7 +14,7 @@ This can be `MultipleInput::POS_HEADER`, `MultipleInput::POS_ROW` or `MultipleIn
 
 **addButtonOptions** *array*: the HTML options for `add` button. Can contains `class` and `label` keys
 
-**removeButtonOptions** *array*: the HTML options for `add` button. Can contains `class` and `label` keys
+**removeButtonOptions** *array*: the HTML options for `remove` button. Can contains `class` and `label` keys
 
 **data** *array*: array of values in case you use widget without model
 
