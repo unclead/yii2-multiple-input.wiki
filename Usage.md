@@ -6,7 +6,7 @@
 
 ## One column
 
-![Single column example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/single-column.gif)
+![Single column example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/resources/images/single-column.gif)
 
 For example your application contains the model `User` that has the related model `UserEmail` 
 You can add virtual attribute `emails` for collect emails from form and then you can save them to database. 
@@ -84,7 +84,7 @@ For validation emails you can use the following code
 
 ## Multiple columns
 
-![Multiple columns example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/docs/images/multiple-column.gif)
+![Multiple columns example](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/resources/images/multiple-column.gif)
 
 For example you want to have an interface for manage user schedule. For simplicity we will store the schedule in json string.
 
