@@ -80,6 +80,7 @@ function($data) {}
 
 **errorOptions** *array*: the HTMl attributes for the error tag
 
+**nameSuffix** *string*: the unique prefix for attribute's name to avoid id duplication e.g. in case of using several copies of the widget on a page and one column is a Select2 widget
 
 ## Input types
 
