@@ -11,7 +11,7 @@ jQuery('#multiple-input').on('afterInit', function(){
     console.log('calls on after initialization event');
 }).on('beforeAddRow', function(e) {
     console.log('calls on before add row event');
-}).on('afterAddRow', function(e) {
+}).on('afterAddRow', function(e, row) {
     console.log('calls on after add row event');
 }).on('beforeDeleteRow', function(e, row){
     // row - HTML container of the current row for removal.
