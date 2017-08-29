@@ -150,7 +150,7 @@ as in the example below:
 
 You can use nested `MultipleInput` as in the example below:
 
-```
+```php
 echo MultipleInput::widget([
     'model' => $model,
     'attribute' => 'questions',
