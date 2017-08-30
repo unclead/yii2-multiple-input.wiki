@@ -103,8 +103,8 @@ echo $form->field($model, 'phones')->widget(MultipleInput::className(), [
     'columns' => [
         ...
         [
-            'name'  => 'phone',
-            'title' => 'Phone number',
+            'name'  => 'phones',
+            'title' => $model->getAttributeLabel('phones'),
             'type' => \yii\widgets\MaskedInput::className(),
             'options' => [
                 'class' => 'input-phone',
