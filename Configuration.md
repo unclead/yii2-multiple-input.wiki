@@ -44,6 +44,8 @@ function ($model, $index, $context)
 
 **sortable** *bool*: whether need to enable sorting or not
 
+**modelClass** *string*: a class of model which is used to render `TabularInput`. You must specify this property when a list of `models` is empty. If this property is not specified the widget will detect it based on class of `models`
+
 ## Column options
 
 **name** *string*: input name. *Required options*
