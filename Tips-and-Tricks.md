@@ -67,7 +67,7 @@ Assume you want to load a widget via ajax and then show it inside modal window. 
 - Ensure that you specified ID of widget otherwise the widget will get random ID and it can be the same as id of others elements on the page.
 - Ensure that you use the widget inside ActiveForm because it works incorrectly in this case.
 
-You can fina an example of usage in a discussion of [issue](https://github.com/unclead/yii2-multiple-input/issues/58)
+You can find an example of usage in a discussion of [issue](https://github.com/unclead/yii2-multiple-input/issues/58)
 
 ## Use of a widget's placeholder
 
