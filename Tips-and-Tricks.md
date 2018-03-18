@@ -1,4 +1,5 @@
  - [How to customize buttons](#how-to-customize-buttons)
+ - [How to add content after the buttons](#how-to-add-content-after-the-buttons)
  - [Work with empty list](#work-with-an-empty-list)
  - [Guess column title](#guess-column-title)
  - [Ajax loading of a widget](#ajax-loading-of-a-widget)
@@ -23,6 +24,22 @@ how you can use those options:
         'removeButtonOptions' => [
             'label' => 'remove'
         ]
+    ])
+    ->label(false);
+
+```
+
+## How to add content after the buttons
+
+You can add html content after `add` and `remove` buttons via `extraButtons`.
+
+```php
+
+    echo $form->field($model, 'field')->widget(MultipleInput::className(), [
+        'rendererClass' => \unclead\multipleinput\renderers\ListRenderer::class,
+        'extraButtons' => function ($model, $index, $context) {
+            return Html::tag('span', '', ['class' => "btn-show-hide-{$index} glyphicon glyphicon-eye-open btn btn-info"]);
+        },
     ])
     ->label(false);
 
