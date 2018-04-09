@@ -46,6 +46,8 @@ function ($model, $index, $context)
 
 **modelClass** *string*: a class of model which is used to render `TabularInput`. You must specify this property when a list of `models` is empty. If this property is not specified the widget will detect it based on class of `models`
 
+**cloneButton** *bool*: whether need to enable clone buttons or not
+
 ## Column options
 
 **name** *string*: input name. *Required options*
