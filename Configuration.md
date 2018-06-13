@@ -48,6 +48,13 @@ function ($model, $index, $context)
 
 **cloneButton** *bool*: whether need to enable clone buttons or not
 
+**layoutConfig** *array*: CSS grid classes for horizontal layout (only supported for `ListRenderer` class). This must be an array with these keys:
+
+- `'offsetClass'`: the offset grid class to append to the wrapper if no label is rendered
+- `'labelClass'`: the label grid class
+- `'wrapperClass'`: the wrapper grid class
+- `'errorClass'`: the error grid class
+
 ## Column options
 
 **name** *string*: input name. *Required options*
