@@ -48,6 +48,17 @@ function ($model, $index, $context)
 
 **cloneButton** *bool*: whether need to enable clone buttons or not
 
+**extraButtons** *string|\Closure*: the HTML content that will be rendered after the buttons. It can be either string or an anonymous function which returns a string which will be treated as HTML content. It should have the following signature:
+
+```php
+function ($model, $index, $context)
+```
+
+- `$model`: the current data model being rendered
+- `$index`: the zero-based index of the data model in the model array
+- `$context`: the MultipleInput widget object
+
+
 **layoutConfig** *array*: CSS grid classes for horizontal layout (only supported for `ListRenderer` class). This must be an array with these keys:
 
 - `'offsetClass'`: the offset grid class to append to the wrapper if no label is rendered
