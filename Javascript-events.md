@@ -3,6 +3,7 @@ This widget has following events:
  - `afterAddRow`: triggered after new row insertion
  - `beforeDeleteRow`: triggered before the row removal
  - `afterDeleteRow`: triggered after the row removal
+ - `afterDropRow`: triggered after drop the row when sortable mode is on
 
 **Example**
 
@@ -21,6 +22,8 @@ jQuery('#multiple-input').on('afterInit', function(){
 }).on('afterDeleteRow', function(e, row){
     console.log('calls on after remove row event');
     console.log(row);
+}).on('afterDropRow', function(e, item){       
+    console.log('calls on after drop row', item);
 });
 ```
 
