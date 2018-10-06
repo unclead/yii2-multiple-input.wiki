@@ -71,7 +71,7 @@ function ($model, $index, $context)
 - `'wrapperClass'`: the wrapper grid class
 - `'errorClass'`: the error grid class
 
-**generalErrorPosition** *string*: a position of general error message when you don't want to validate particular input and want to validate a filed in general. Available values: `top` and `bottom`
+**showGeneralError** *bool*: whether need to show error message for main attribute, when you don't want to validate particular input and want to validate a filed in general.
 
 ## Column options
 
