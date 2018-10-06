@@ -1,6 +1,11 @@
 Widget support the following options that are additionally recognized over and above the configuration options in the InputWidget.
 
 ## Base options
+**theme** *string*: specify the theme of the widget. Available 2 themes: 
+- `default` with only widget css classes
+- `bs` (twitter bootstrap) theme with additional BS ccs classes). 
+
+Default value is `bs`
 
 **max** *integer*: maximum number of rows. If not set will default to unlimited
 
