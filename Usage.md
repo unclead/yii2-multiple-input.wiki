@@ -324,6 +324,8 @@ class Item extends Model
 
 Then we have to use `TabularInput` widget for rendering form field in the view file
 
+Since version **2.18.0** We can configure `columnOptions` also.
+
 ```php
 <?php
 
@@ -375,6 +377,10 @@ use \unclead\multipleinput\examples\models\Item;
                 'settings' => [
                     'url' => ['site/fileapi-upload']
                 ]
+            ],
+            'columnOptions' => [
+                'style' => 'width: 250px;',
+                'class' => 'custom-css-class'
             ]
         ],
         [
