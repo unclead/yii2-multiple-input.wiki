@@ -10,16 +10,16 @@ This widget has following events:
 ```js
 jQuery('#multiple-input').on('afterInit', function(){
     console.log('calls on after initialization event');
-}).on('beforeAddRow', function(e) {
+}).on('beforeAddRow', function(e, row, currentIndex) {
     console.log('calls on before add row event');
-}).on('afterAddRow', function(e, row) {
+}).on('afterAddRow', function(e, row, currentIndex) {
     console.log('calls on after add row event');
-}).on('beforeDeleteRow', function(e, row){
+}).on('beforeDeleteRow', function(e, row, currentIndex){
     // row - HTML container of the current row for removal.
     // For TableRenderer it is tr.multiple-input-list__item
     console.log('calls on before remove row event.');
     return confirm('Are you sure you want to delete row?')
-}).on('afterDeleteRow', function(e, row){
+}).on('afterDeleteRow', function(e, row, currentIndex){
     console.log('calls on after remove row event');
     console.log(row);
 }).on('afterDropRow', function(e, item){       
