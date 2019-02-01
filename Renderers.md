@@ -1,4 +1,4 @@
-Currently widget supports two type of renderers
+Currently widget supports three type of renderers
 
 ### TableRenderer
 ![Table renderer](https://raw.githubusercontent.com/unclead/yii2-multiple-input/master/resources/images/table-renderer.jpg?raw=true)
