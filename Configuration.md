@@ -11,6 +11,8 @@ Default value is `bs`
 
 **min** *integer*: minimum number of rows. Set to `0` if you need the empty list in case you don't have any data
 
+**prepend** *boolean*: add a new row to the beginning of the list, not to the end
+
 **attributeOptions** *array*: client-side attribute options, e.g. enableAjaxValidation. You may use this property in case when
 you use widget without a model, since in this case widget is not able to detect client-side options automatically
 
