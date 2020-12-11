@@ -1,2 +1,2 @@
 Update this !
-This is awesome widget.
+This is awesome widget!
