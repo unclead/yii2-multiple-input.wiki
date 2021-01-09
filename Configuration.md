@@ -113,7 +113,7 @@ function($data) {}
 
 **nameSuffix** *string*: the unique prefix for attribute's name to avoid id duplication e.g. in case of using several copies of the widget on a page and one column is a Select2 widget
 
-**tabindex** *integer*: use it to customize a form element `tabindex` (default value is 1)
+**tabindex** *integer*: use it to customize a form element `tabindex`
 ## Input types
 
 Each column in a row can has their own type. Widget supports:
