@@ -46,7 +46,7 @@ $('#multiple-input').multipleInput('add', {first: 10, second: '<option value="2"
 
 Remove row with specified index.
 
-Inout arguments:
+Input arguments:
 - *integer* - row number for removing, if not specified then removes last row.
 
 Example:
